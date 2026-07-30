@@ -2,41 +2,18 @@ pipeline {
     agent any
 
     stages {
-
-        stage('Checkout') {
+        stage('Deploy') {
             steps {
-                checkout scm
-            }
-        }
+                withCredentials([
+                    [$class: 'AmazonWebServicesCredentialsBinding',
+                     credentialsId: 'aws-terraform']
+                ]) {
 
-        stage('Version Check') {
-            steps {
-                bat 'git --version'
-                bat 'terraform --version'
-            }
-        }
-
-        stage('Terraform Init') {
-            steps {
-                bat 'terraform init'
-            }
-        }
-
-        stage('Terraform Validate') {
-            steps {
-                bat 'terraform validate'
-            }
-        }
-
-        stage('Terraform Plan') {
-            steps {
-                bat 'terraform plan -out=tfplan'
-            }
-        }
-
-        stage('Terraform Apply') {
-            steps {
-                bat 'terraform apply -auto-approve tfplan'
+                    bat 'aws sts get-caller-identity'
+                    bat 'terraform init'
+                    bat 'terraform plan'
+                    bat 'terraform apply -auto-approve'
+                }
             }
         }
     }

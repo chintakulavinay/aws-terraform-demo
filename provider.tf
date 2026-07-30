@@ -7,5 +7,6 @@ terraform {
 }
 
 provider "aws" {
-  region = "ap-south-1"
+  alias = "dev"
+  region = "us-east-1"
 }

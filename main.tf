@@ -1,4 +1,4 @@
-resource "local_file" "test" {
-  filename = "jenkins.txt"
-  content  = "Created by Jenkins and Terraform"
+resource "aws_s3_bucket" "test" {
+  provider = aws.dev
+  bucket = "test-terraform-bucket1234"
 }
