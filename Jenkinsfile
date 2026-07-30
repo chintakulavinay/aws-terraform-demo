@@ -9,7 +9,7 @@ pipeline {
                      credentialsId: 'aws-terraform']
                 ]) {
 
-                    bat 'terraform init'
+                    bat 'terraform init -reconfigure'
                     bat 'terraform plan'
                     bat 'terraform apply -auto-approve'
                 }
